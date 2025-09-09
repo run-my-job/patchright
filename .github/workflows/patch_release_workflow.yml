@@ -1,10 +1,6 @@
 name: Trigger on Commit and Manual Request
 
-on:
-  push:
-    branches:
-      - "main"
-
+on: push
 permissions:
   actions: none
   attestations: none
@@ -23,7 +19,7 @@ permissions:
 
 jobs:
   run_action:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Setup Node v18
@@ -49,7 +45,8 @@ jobs:
 
       - name: Skip if Commit is from GitHub Actions
         if: env.AUTHOR == 'github-actions'
-        run: echo "Skipping action as the commit is from github-actions" && exit 0
+        run: echo "Skipping action as the commit is from github-actions" && exit
+          0
 
       - name: Install Playwright Driver
         run: |
@@ -81,7 +78,8 @@ jobs:
       - name: Commit and Push Patch File
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
-          commit_message: "[Patch-Comparison] Automatic Commit: ${{ env.COMMIT_MESSAGE }}"
+          commit_message: "[Patch-Comparison] Automatic Commit: ${{ env.COMMIT_MESSAGE
+            }}"
           branch: "main"
           file_pattern: "patchright.patch"
           skip_fetch: true

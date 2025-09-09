@@ -36,7 +36,7 @@ env:
 jobs:
   patchright-workflow:
     name: "Patchright Workflow: Install, Patch, Build and Publish Patchright Driver"
-    runs-on: ubuntu-24.04
+    runs-on: puzl-ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - name: Setup Node v18
